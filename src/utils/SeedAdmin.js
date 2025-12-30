@@ -101,7 +101,7 @@ const seedData = async () => {
       ]);
       console.log(' Sample feedback created');
 
-      // --------- RISKS ---------
+  
       await Risk.create([
         { project: project1._id, title: 'Requirement Delay', severity: 'Medium', mitigation: 'Follow up weekly', status: 'Open' },
       ]);

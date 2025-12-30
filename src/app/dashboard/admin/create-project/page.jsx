@@ -19,7 +19,7 @@ export default function CreateProjectPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Fetch employees and clients
+ 
   useEffect(() => {
     const fetchUsers = async (role, setState) => {
       try {
@@ -163,7 +163,6 @@ export default function CreateProjectPage() {
           ))}
         </select>
 
-        {/* Client */}
         <label className="block font-medium text-gray-700 dark:text-gray-200">
           Assign Client
         </label>
