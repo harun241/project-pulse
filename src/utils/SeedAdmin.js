@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
 
-// Models
+
 import User from '../models/User.js';
 import Project from '../models/Project.js';
 import { CheckIn } from '../models/CheckIn.js';
@@ -11,13 +11,13 @@ import Risk from '../models/Risk.js';
 
 dotenv.config();
 
-// Connect to DB
+
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('✅ MongoDB Connected');
+    console.log(' MongoDB Connected');
   } catch (err) {
-    console.error('❌ MongoDB connection failed:', err);
+    console.error(' MongoDB connection failed:', err);
     process.exit(1);
   }
 };
@@ -26,7 +26,7 @@ const seedData = async () => {
   await connectDB();
 
   try {
-    // --------- USERS ---------
+   
     const existingAdmin = await User.findOne({ email: 'admin@example.com' });
     if (!existingAdmin) {
       const hashedAdmin = await bcrypt.hash('admin123', 10);
@@ -36,9 +36,9 @@ const seedData = async () => {
         password: hashedAdmin,
         role: 'admin',
       });
-      console.log('✅ Admin created: admin@example.com / admin123');
+      console.log(' Admin created: admin@example.com / admin123');
     } else {
-      console.log('⚠️ Admin already exists');
+      console.log(' Admin already exists');
     }
 
     const employeesData = [
@@ -51,7 +51,7 @@ const seedData = async () => {
       if (!exists) {
         const hashed = await bcrypt.hash(emp.password, 10);
         await User.create({ ...emp, password: hashed, role: 'employee' });
-        console.log(`✅ Employee created: ${emp.email} / ${emp.password}`);
+        console.log(` Employee created: ${emp.email} / ${emp.password}`);
       }
     }
 
@@ -65,11 +65,11 @@ const seedData = async () => {
       if (!exists) {
         const hashed = await bcrypt.hash(cl.password, 10);
         await User.create({ ...cl, password: hashed, role: 'client' });
-        console.log(`✅ Client created: ${cl.email} / ${cl.password}`);
+        console.log(` Client created: ${cl.email} / ${cl.password}`);
       }
     }
 
-    // --------- PROJECTS ---------
+  
     const existingProjects = await Project.find();
     if (existingProjects.length === 0) {
       const alice = await User.findOne({ email: 'alice@example.com' });
@@ -86,34 +86,34 @@ const seedData = async () => {
         status: 'On Track',
       });
 
-      console.log('✅ Project created: Project Alpha');
+      console.log(' Project created: Project Alpha');
 
-      // --------- CHECKINS ---------
+    
       await CheckIn.create([
         { project: project1._id, employee: alice._id, progress: 20, confidence: 4, blockers: '', notes: 'Started work' },
         { project: project1._id, employee: bob._id, progress: 15, confidence: 3, blockers: 'Waiting for requirements', notes: '' },
       ]);
-      console.log('✅ Sample check-ins created');
+      console.log('Sample check-ins created');
 
-      // --------- FEEDBACKS ---------
+     
       await Feedback.create([
         { project: project1._id, client: client1._id, satisfaction: 4, communication: 5, comments: 'Good progress', flagged: false },
       ]);
-      console.log('✅ Sample feedback created');
+      console.log(' Sample feedback created');
 
       // --------- RISKS ---------
       await Risk.create([
         { project: project1._id, title: 'Requirement Delay', severity: 'Medium', mitigation: 'Follow up weekly', status: 'Open' },
       ]);
-      console.log('✅ Sample risk created');
+      console.log(' Sample risk created');
     } else {
-      console.log('⚠️ Projects already exist');
+      console.log(' Projects already exist');
     }
 
-    console.log('🎉 Seeding finished');
+    console.log(' Seeding finished');
     process.exit();
   } catch (err) {
-    console.error('❌ Seeding failed:', err);
+    console.error(' Seeding failed:', err);
     process.exit(1);
   }
 };

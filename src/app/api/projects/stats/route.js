@@ -1,6 +1,6 @@
-// src/app/api/projects/stats/route.js
+
 import Project from '@/models/Project';
-import {CheckIn} from '@/models/CheckIn';
+import CheckIn from '@/models/CheckIn';
 import {Risk} from '@/models/Risk';
 import { connectDB } from '@/lib/db';
 import User from '@/models/User'; 
@@ -9,7 +9,7 @@ export async function GET(req) {
   await connectDB();
 
   try {
-    // Fetch projects and populate employee and client names
+   
     const projects = await Project.find()
       .populate('employees', 'name')
       .populate('client', 'name')
@@ -17,17 +17,17 @@ export async function GET(req) {
 
     const stats = await Promise.all(
       projects.map(async (project) => {
-        // Fetch recent check-ins
+      
         const recentCheckIns = await CheckIn.find({ project: project._id })
           .sort({ createdAt: -1 })
           .limit(5)
-          .populate('employee', 'name') // populate employee name if reference
+          .populate('employee', 'name') 
           .lean();
 
-        // Fetch flagged risks
+       
         const flaggedRisks = await Risk.find({ project: project._id, status: 'Open' }).lean();
 
-        // Calculate health score (average confidence * 20)
+       
         const healthScore =
           recentCheckIns.length > 0
             ? (recentCheckIns.reduce((sum, ci) => sum + (ci.confidence || 0), 0) / recentCheckIns.length) * 20
@@ -39,8 +39,8 @@ export async function GET(req) {
           description: project.description,
           startDate: project.startDate,
           endDate: project.endDate,
-          client: project.client, // populated client { _id, name }
-          employees: project.employees, // populated employees [{ _id, name }]
+          client: project.client, 
+          employees: project.employees,
           healthScore,
           recentCheckIns: recentCheckIns.map(ci => ({
             _id: ci._id,

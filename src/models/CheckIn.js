@@ -1,13 +1,13 @@
+
 import mongoose from 'mongoose';
 
 const CheckInSchema = new mongoose.Schema({
-  project: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', required: true },
-  employee: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  progress: { type: Number, required: true, min: 0, max: 100 },
-  confidence: { type: Number, required: true, min: 1, max: 5 },
-  blockers: { type: String, default: '' },
-  notes: { type: String, default: '' },
-}, { timestamps: true });
+  project: { type: mongoose.Schema.Types.ObjectId, ref: 'Project' },
+  employee: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  summary: String,
+  confidence: { type: Number, default: 3 },
+  progress: { type: Number, default: 0 },
+  createdAt: { type: Date, default: Date.now }
+});
 
-const CheckIn = mongoose.models.CheckIn || mongoose.model('CheckIn', CheckInSchema);
-export { CheckIn }; 
+export default mongoose.models.CheckIn || mongoose.model('CheckIn', CheckInSchema);

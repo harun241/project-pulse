@@ -1,9 +1,9 @@
-
 import mongoose from 'mongoose';
 
 const CheckInSchema = new mongoose.Schema({
   employee: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  progress: { type: Number, default: 0 },
+  summary: { type: String },
+  progress: { type: Number, default: 0 }, 
   confidence: { type: Number, default: 3 },
   createdAt: { type: Date, default: Date.now }
 });

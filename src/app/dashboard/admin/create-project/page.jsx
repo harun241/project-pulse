@@ -90,7 +90,7 @@ export default function CreateProjectPage() {
       } else {
         setSuccess('Project created successfully!');
         console.log('CREATE PROJECT SUCCESS:', data.project);
-        setTimeout(() => router.push('/dashboard'), 1200);
+        setTimeout(() => router.push('/dashboard/admin'), 1200);
       }
     } catch (err) {
       console.error('SUBMIT ERROR:', err);

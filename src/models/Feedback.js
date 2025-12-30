@@ -4,14 +4,13 @@ const FeedbackSchema = new mongoose.Schema(
   {
     project: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', required: true },
     client: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    satisfaction: { type: Number, required: true, min: 1, max: 5 },
-    communication: { type: Number, required: true, min: 1, max: 5 },
-    comments: { type: String, default: '' },
-    flagged: { type: Boolean, default: false },
+    satisfaction: { type: Number, min: 1, max: 5 },   
+    communication: { type: Number, min: 1, max: 5 },  
+    comments: { type: String },                       
+    flagged: { type: Boolean, default: false },      
   },
-  { timestamps: true }
+  { timestamps: true }  
 );
 
-const Feedback = mongoose.models.Feedback || mongoose.model('Feedback', FeedbackSchema);
-
+const Feedback = mongoose.model('Feedback', FeedbackSchema);
 export default Feedback;

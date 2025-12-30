@@ -14,7 +14,7 @@ export async function POST(req) {
 
     const { name, description, startDate, endDate, employees, client } = await req.json();
 
-    // Initialize recentCheckIns for each assigned employee
+    
     const recentCheckIns = employees.map(empId => ({
       employee: empId,
       progress: 0,

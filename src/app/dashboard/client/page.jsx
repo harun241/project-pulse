@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
-import ProjectCard from '../shared/projectcard';
 import ProtectedRoute from '@/app/components/ProtectedRoute';
+import ProjectCard from '../shared/projectCard';
+
 
 function ClientDashboardContent() {
   const [projects, setProjects] = useState([]);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-  
     const storedUser = JSON.parse(localStorage.getItem('user'));
     if (storedUser) setUser(storedUser);
   }, []);
@@ -24,8 +24,9 @@ function ClientDashboardContent() {
         });
         const data = await res.json();
 
-     
-        const assigned = data.stats.filter(p => p.client?._id === user._id);
+        const assigned = data.stats.filter(
+          (p) => p.client?._id.toString() === user._id.toString()
+        );
         setProjects(assigned);
       } catch (err) {
         console.error(err);
@@ -43,7 +44,7 @@ function ClientDashboardContent() {
       {projects.length === 0 ? (
         <p>No assigned projects.</p>
       ) : (
-        projects.map(p => <ProjectCard key={p._id} project={p} />)
+        projects.map((p) => <ProjectCard key={p._id} project={p} user={user} />)
       )}
     </div>
   );

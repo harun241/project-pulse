@@ -1,5 +1,5 @@
 'use client';
-import ProjectCard from '../../shared/ProjectCard';
+import ProjectCard from '../../shared/projectCard';
 import ClientDashboard from '../page';
 export default function ClientProjects() {
   return <ClientDashboard />;
